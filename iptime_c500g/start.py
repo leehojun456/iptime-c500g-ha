@@ -2,6 +2,7 @@ import ipaddress
 import json
 import os
 import re
+import socket
 from pathlib import Path
 from urllib.parse import quote
 
@@ -36,7 +37,7 @@ def build_config(options):
         "app": {"modules": ["streams", "rtsp"]},
         "log": {"level": "info", "streams": "error", "rtsp": "error"},
         "streams": {"c500g": source},
-        "rtsp": {"listen": f"127.0.0.1:{relay_port}"},
+        "rtsp": {"listen": f"0.0.0.0:{relay_port}"},
     }
 
 
@@ -58,8 +59,9 @@ def main():
 
     os.umask(0o077)
     CONFIG_PATH.write_text(json.dumps(config), encoding="utf-8")
-    listen_address = config["rtsp"]["listen"]
-    print(f"Home Assistant Stream Source URL: rtsp://{listen_address}/c500g")
+    relay_port = options.get("relay_port", 18554)
+    app_hostname = socket.gethostname().replace("_", "-")
+    print(f"Home Assistant Stream Source URL: rtsp://{app_hostname}:{relay_port}/c500g")
     os.execv("/usr/local/bin/go2rtc", ["go2rtc", "-config", str(CONFIG_PATH)])
 
 
