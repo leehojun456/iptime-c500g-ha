@@ -8,7 +8,7 @@ ipTIME C500G의 RTSP 영상 스트림을 Home Assistant OS의 Generic Camera로 
 2. Home Assistant의 **설정 → 앱(애드온) → 앱 설치(애드온 스토어)**를 엽니다. 우측 상단 **⋮ → 저장소**에서 이 앱을 호스팅하는 Git 저장소의 HTTPS 주소를 추가합니다.
 3. **ipTIME Camera Apps**의 **ipTIME C500G**를 설치합니다.
 4. 앱의 **구성**에서 `camera_host`에 카메라의 내부 IP 또는 DNS 이름을 입력하고 `camera_password`에 RTSP 전용 비밀번호를 입력합니다. 저장하고 시작합니다. 비밀번호에 특수 문자가 있어도 원문 그대로 입력합니다.
-5. **설정 → 기기 및 서비스 → 통합 구성요소 추가 → Generic Camera**를 엽니다. **Stream Source URL**에 대신 **앱 로그에 표시된 Stream Source URL**을 입력하고 **RTSP transport**는 `TCP`를 선택합니다. **Still Image URL**은 비워 둡니다.
+5. **설정 → 기기 및 서비스 → 통합 구성요소 추가 → Generic Camera**를 엽니다. **Stream Source URL**에 **애드온 로그에 표시된 주소**를 입력하고 **RTSP transport**는 `TCP`를 선택합니다. **Still Image URL**은 비워 둡니다.
 6. 생성된 카메라 엔티티를 대시보드에 추가합니다. Picture Entity 카드에서 실시간 영상이 필요하면 `camera_view: live`를 설정합니다.
 
 ## 연결 확인
