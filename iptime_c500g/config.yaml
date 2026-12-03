@@ -1,0 +1,18 @@
+name: ipTIME C500G
+description: Local RTSP relay for the ipTIME C500G camera
+version: "0.1.0"
+slug: iptime_c500g
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+host_network: true
+init: false
+options:
+  camera_host: ""
+  camera_password: ""
+schema:
+  camera_host: str
+  camera_password: password
+
