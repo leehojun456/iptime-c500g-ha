@@ -15,7 +15,7 @@ ipTIME C500G의 RTSP 영상 스트림을 Home Assistant OS의 Generic Camera로 
 
 - 앱 로그의 RTSP 주소는 설정이 생성됐다는 뜻입니다. 연결 여부는 Generic Camera에서 영상을 열어 확인합니다.
 - 영상이 나오지 않으면 카메라 IP, RTSP 활성화 상태와 전용 비밀번호를 확인합니다. 같은 LAN의 VLC에서 제조사 형식인 `rtsp://admin:비밀번호@카메라IP:554/onvif1`로 원본 영상을 확인할 수 있습니다. URL에서 예약 문자는 퍼센트 인코딩합니다.
-- 중계기는 Home Assistant OS 호스트의 `127.0.0.1:18554`에서만 대기합니다. 공유기 포트포워딩은 필요 없습니다. VLC에서 원본 연결을 시험할 때는 카메라 IP를 사용합니다.
+- 기본 중계 주소는 `127.0.0.1:18554`입니다. 로그에 `address already in use`가 나오면 앱 설정의 `relay_port`를 빈 포트(예: `18555`)로 바꾸고 저장한 뒤 재시작합니다. Generic Camera의 스트림 주소도 같은 포트로 바꿉니다(예: `rtsp://127.0.0.1:18555/c500g`). 카메라 원본의 TCP 554 포트는 그대로 사용합니다. 공유기 포트포워딩은 필요 없습니다. VLC에서 원본 연결을 시험할 때는 카메라 IP를 사용합니다.
 - 지원 아키텍처는 amd64와 aarch64입니다. 첫 설치 시 go2rtc 기반 이미지를 받기 위해 인터넷 연결이 필요합니다.
 
 [ipTIME RTSP 설정](https://iptime.com/support/faq/26651) · [Generic Camera](https://www.home-assistant.io/integrations/generic/) · [Home Assistant 앱 구성](https://contributors.home-assistant.io/apps/reference/configuration/) · [go2rtc v1.9.13](https://github.com/AlexxIT/go2rtc/releases/tag/v1.9.13)

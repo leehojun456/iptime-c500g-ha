@@ -27,28 +27,39 @@ def build_config(options):
                 raise ValueError("Use an IPv6 address without an interface scope.")
             host = f"[{address}]"
 
+    relay_port = options.get("relay_port", 18554)
+    if type(relay_port) is not int or not 1024 <= relay_port <= 65535:
+        raise ValueError("Set relay_port to an integer between 1024 and 65535.")
+
     source = f"rtsp://admin:{quote(password, safe='')}@{host}:554/onvif1"
     return {
         "app": {"modules": ["streams", "rtsp"]},
         "log": {"level": "info", "streams": "error", "rtsp": "error"},
         "streams": {"c500g": source},
-        "rtsp": {"listen": "127.0.0.1:18554"},
+        "rtsp": {"listen": f"127.0.0.1:{relay_port}"},
     }
 
 
 def main():
     try:
         options = json.loads(OPTIONS_PATH.read_text(encoding="utf-8"))
-        config = build_config(options)
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         raise SystemExit(
             "Check the app configuration. Enter the camera IP/DNS name and its RTSP password, "
             "then save and restart the app."
         ) from None
 
+    try:
+        config = build_config(options)
+    except ValueError as error:
+        raise SystemExit(str(error)) from None
+    except (KeyError, TypeError, AttributeError):
+        raise SystemExit("Enter the camera IP/DNS name and RTSP password.") from None
+
     os.umask(0o077)
     CONFIG_PATH.write_text(json.dumps(config), encoding="utf-8")
-    print("Home Assistant Stream Source URL: rtsp://127.0.0.1:18554/c500g")
+    listen_address = config["rtsp"]["listen"]
+    print(f"Home Assistant Stream Source URL: rtsp://{listen_address}/c500g")
     os.execv("/usr/local/bin/go2rtc", ["go2rtc", "-config", str(CONFIG_PATH)])
 
 
